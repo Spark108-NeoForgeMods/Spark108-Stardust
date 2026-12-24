@@ -1,0 +1,39 @@
+buildscript {
+	repositories {
+		mavenCentral()
+		maven {
+			name 'forge'
+			url 'https://maven.minecraftforge.net'
+		}
+	}
+	dependencies {
+		classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.1'
+	}
+}
+
+apply plugin: 'forge'
+
+dependencies {
+	implementation fileTree(include: ['*.jar'], dir: 'lib')
+}
+
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+version = "1.0"
+archivesBaseName = "Spark108-Stardust"
+
+minecraft {
+	version = "1.7.10-10.13.4.1614-1.7.10"
+	runDir = "run"
+	replace '@VERSION@', project.version
+}
+
+jar {
+	manifest {
+		// Имя файла должно быть в формате "modid_at.cfg"
+		attributes 'FMLAT': 'spark108stardust_at.cfg'
+	}
+}
