@@ -14,7 +14,14 @@ buildscript {
 apply plugin: 'forge'
 
 dependencies {
-	implementation fileTree(include: ['*.jar'], dir: 'lib')
+	implementation files('lib/Spark108-Core-1.2-dev.jar')
+	testImplementation files("${gradle.gradleHomeDir}/lib/junit-4.13.2.jar",
+	                         "${gradle.gradleHomeDir}/lib/hamcrest-core-1.3.jar")
+}
+
+test {
+	// Forge создаёт logs/latest.log при загрузке классов NBT.
+	workingDir temporaryDir
 }
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
