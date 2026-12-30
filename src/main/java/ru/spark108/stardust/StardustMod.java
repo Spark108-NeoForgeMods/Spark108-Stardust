@@ -13,7 +13,7 @@ import ru.spark108.core.ConfigManager;
 import ru.spark108.core.ConfigurationSection;
 
 @Mod(modid = StardustMod.ID, name = "[Spark108] Stardust", version = "@VERSION@",
-        dependencies = "required-after:spark108core@[1.2,)")
+        dependencies = "required-after:spark108core@[1.5,)")
 public class StardustMod {
     public static final String ID = "spark108stardust";
     static final String CONFIG_ID = "stardust";
@@ -34,7 +34,8 @@ public class StardustMod {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        ConfigManager.register(new ConfigurationSection(CONFIG_ID));
+        ConfigManager.register(new ConfigurationSection(CONFIG_ID)
+                .describe("Звёздная пыль", "Общие настройки Stardust. Параметры сборщика находятся в файле collector.json."));
         CollectorConfig.register();
 
         collector = new StardustCollectorBlock().setCreativeTab(stardustTab);
